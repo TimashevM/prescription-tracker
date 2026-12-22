@@ -12,10 +12,10 @@ export function AppLayout({ children, actions }: AppLayoutProps) {
       <header className={styles.header}>
         <div className={styles.headerContent}>
           <div className={styles.brand}>
-            <div className={styles.logo}>✓</div>
+            <div className={styles.logo}>+</div>
             <div>
-              <h1 className={styles.title}>Менеджер задач</h1>
-              <p className={styles.subtitle}>Управляйте своими делами</p>
+              <h1 className={styles.title}>Трекер Рецептов</h1>
+              <p className={styles.subtitle}>Все лечебные предписания на одной странице</p>
             </div>
           </div>
           {actions && <div className={styles.actions}>{actions}</div>}

@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, date
 from typing import Optional
 from pydantic import BaseModel, Field
 from typing import Optional
@@ -33,3 +33,18 @@ class StudentUpdate(BaseModel):
     second_name: Optional[str] = Field(default=None, min_length=1, max_length=200)
     group: Optional[int] = Field(default=1, ge=1, le=2)
     course: Optional[int] = Field(default=1, ge=1, le=4)
+
+
+
+class PrescriptionCreate(BaseModel):
+    medication_name: str = Field(min_length=1, max_length=100)
+    duration: int = Field(ge=1)
+    expiration_date: str = Field(max_length=10)
+
+class PrescriptionOut(BaseModel):
+    id: int
+    medication_name: str
+    duration: int
+    expiration_date: str
+    created_at: datetime
+    model_config = {"from_attributes": True}

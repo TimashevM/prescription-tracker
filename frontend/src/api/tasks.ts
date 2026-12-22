@@ -1,4 +1,5 @@
 import type { Task, TaskCreate, TaskUpdate } from "../types/tasks";
+import type { Prescription, PrescriptionCreate } from "../types/prescriptions";
 
 const API_URL = import.meta.env.VITE_API_URL ?? '/api';
 
@@ -33,4 +34,12 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
       request<Task>(`/tasks/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
     remove: (id: number) =>
       request<void>(`/tasks/${id}`, { method: "DELETE" }),
+  };
+
+  export const prescriptionsApi = {
+    list: () => request<Prescription[]>("/prescriptions"),
+    create: (data: PrescriptionCreate) =>
+      request<Prescription>("/prescriptions", { method: "POST", body: JSON.stringify(data) }),
+    remove: (id: number) =>
+      request<void>(`/prescriptions/${id}`, { method: "DELETE" }),
   };

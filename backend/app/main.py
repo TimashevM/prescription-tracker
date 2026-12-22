@@ -1,8 +1,8 @@
 from fastapi import FastAPI, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from app.database import Base, engine, get_db
-from app.models import Task
-from app.schemas import TaskCreate, TaskOut, TaskUpdate
+from app.models import Task, Prescription
+from app.schemas import TaskCreate, TaskOut, TaskUpdate, PrescriptionCreate, PrescriptionOut
 
 # FastAPI объект с настройками
 app = FastAPI(
@@ -65,3 +65,38 @@ def delete_task(task_id: int, db: Session = Depends(get_db)):
     db.delete(task)
     db.commit()
     return db.query(Task).all()
+
+
+
+@app.get("/prescriptions")
+def list_prescriptions(db: Session = Depends(get_db)):
+    return db.query(Prescription).all()
+
+@app.get("/prescriptions/search", response_model=list[PrescriptionOut])
+def search_prescriptions(
+    q: str = Query(min_length=1, max_length=100),
+    db: Session = Depends(get_db),
+):
+    return db.query(Prescription).filter(Prescription.medication_name.ilike(f"%{q}%")).order_by(Prescription.id).all()
+
+@app.get("/prescriptions/{prescription_id}")
+def get_prescription_by_id(prescription_id: int, db: Session = Depends(get_db)):
+    prescription = db.get(Prescription, prescription_id)
+    if prescription is None:
+        raise HTTPException(status_code=404, detail="Рецепт не найдена")
+    return prescription
+
+@app.post("/prescriptions", status_code=201)
+def create_prescription(payload: PrescriptionCreate, db: Session = Depends(get_db)):
+    prescription = Prescription(**payload.model_dump())
+    db.add(prescription)
+    db.commit()
+    db.refresh(prescription)
+    return prescription
+
+@app.delete("/prescriptions/{prescription_id}")
+def delete_prescription(prescription_id: int, db: Session = Depends(get_db)):
+    prescription = get_prescription_by_id(prescription_id, db)
+    db.delete(prescription)
+    db.commit()
+    return db.query(Prescription).all()

@@ -4,7 +4,7 @@ from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql+psycopg2://taskuser:taskpass@db:5432/taskdb",
+    "postgresql+psycopg2://prescription_user:prescription_pass@db:5432/prescription_test_db",
 )
 
 engine = create_engine(DATABASE_URL, echo=True)

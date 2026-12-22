@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy import String, Boolean, Integer, DateTime, CheckConstraint, func
+from sqlalchemy import String, Boolean, Integer, DateTime, CheckConstraint, func, Column, Date
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database import Base
 
@@ -24,4 +24,17 @@ class Task(Base):
     __table_args__ = (
         CheckConstraint("priority BETWEEN 1 AND 5", name="check_priority_range"),
         CheckConstraint("length(title) > 0", name="check_title_not_empty"),
+    )
+
+
+
+class Prescription(Base):
+    __tablename__ = "prescriptions_betatest"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    medication_name = Column(String(100), nullable=False)
+    duration = Column(Integer, nullable=False)
+    expiration_date = Column(String(10), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
     )
