@@ -2,7 +2,7 @@ from sqlalchemy import String, Integer, DateTime, func, Column
 from app.database import Base
 
 class Prescription(Base):
-    __tablename__ = "prescriptionsfuckoff"
+    __tablename__ = "prescriptions"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     medication_name = Column(String(100), nullable=False)
