@@ -6,7 +6,7 @@ import { Spinner } from "../../components/Spinner";
 import { EmptyState } from "../../components/EmptyState";
 import { ErrorBanner } from "../../components/ErrorBanner";
 import styles from "./index.module.css";
-import { prescriptionsApi } from "../../api/tasks";
+import { prescriptionsApi } from "../../api/prescriptions";
 import { usePrescriptions } from "../../api/usePrescriptions";
 import type { Prescription, PrescriptionCreate } from "../../types/prescriptions";
 import { PrescriptionForm } from "../../components/PrescriptionForm";
@@ -17,7 +17,7 @@ type ModalState =
   | { type: "add" }
   | { type: "delete"; prescription: Prescription };
 
-export function TasksPage() {
+export function PrescriptionsPage() {
   const [error, setError] = useState<string | null>(null);
   const [modal, setModal] = useState<ModalState>({ type: "none" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -75,11 +75,6 @@ export function TasksPage() {
         <EmptyState
           title="Рецептов нет"
           description="Добавьте первый рецепт"
-          action={
-            <Button onClick={() => setModal({ type: "add" })}>
-              + Новый Рецепт
-            </Button>
-          }
         />
       ) : (
         <PrescriptionList

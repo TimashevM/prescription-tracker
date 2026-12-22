@@ -8,7 +8,7 @@ interface PrescriptionCardProps {
 
 export function PrescriptionCard({ prescription, onDelete }: PrescriptionCardProps) {
   return (
-    <article className={`${styles.card} ${(Date.parse(prescription.expiration_date) > Date.now()) ? styles.done : ""}`}>
+    <article className={`${styles.card} ${(Date.parse(prescription.expiration_date) < Date.now()) ? styles.done : ""}`}>
       <div className={styles.content}>
         <div className={styles.title}>{prescription.medication_name}</div>
         <div className={styles.info}>Срок: {prescription.duration} дней</div>
